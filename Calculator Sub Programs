@@ -1,30 +1,58 @@
-def add():
-    answer = num1 + num2
-    return answer
+while True:
+    def add():
+        answer = num1 + num2
+        return answer
 
 
-def division():
-    answer = num1 / num2
-    return answer
+    def division():
+        answer = num1 / num2
+        return answer
 
-def multiply():
-    answer = num1 * num2
-    return answer
+    def multiply():
+        answer = num1 * num2
+        return answer
 
-def sub():
-    answer = num1 - num2
-    return answer
+    def sub():
+        answer = num1 - num2
+        return answer
+ 
+    def power():
+        answer = num1 ** num2
+        return answer
+    
+    def MOD():
+        answer = num1 % num2
+        return answer
 
-num1 = int(input("Enter a number"))
-num2 = int(input("Enter another number"))
-select = input("Which operator do you want to use?? A/D/M/S ").upper()
-if select == "A":
-    print(add())
-elif select == "D":
-    print(division())
-elif select == "S":
-    print(sub())
-elif select == "M":
-    print(multiply())
-else:
-    print("That is not an operator")
+    def DIV():
+        answer = num1 // num2
+        return answer
+
+
+    num1 = float(input("Enter a number "))
+    num2 = float(input("Enter another number "))
+    select = input("Which operator do you want to use?? A/D/M/S/P/MOD/DIV/Help/end ").upper()
+    try:
+        if select == "A":
+            print(add())
+        elif select == "D":
+            print(division())
+        elif select == "S":
+            print(sub())
+        elif select == "M":
+            print(multiply())
+        elif select == "P":
+            print(power())
+        elif select == "MOD":
+            print(MOD())
+        elif select == "DIV":
+            print(DIV())
+        elif select == "HELP":
+            print("I'm your assistant: A = Addition, D = Division, M = Multiplication, S = Subtraction, P = Power of, MOD = Remainder, DIV = Divides + Rounds Down")
+        elif select == "END":
+            break
+        else:
+            print("ERROR: That is not an operator")
+    except:
+        print("ERROR: Calculator Crashed (number may be too large) ")
+print("ERROR: Calculator Ended")
