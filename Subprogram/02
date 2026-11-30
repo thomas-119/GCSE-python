@@ -1,0 +1,8 @@
+def menu():
+    print("1) Domination")
+    print("2) Team Deathmatch")
+    print("3) Headquaters")
+    choice = int(input("Choose which option you would like "))
+    return choice
+
+menu()
