@@ -1,0 +1,26 @@
+def menu():
+    options = ["1) Creative", "2) Survival", "3) Hardcore", "4) Adventure", "5) Exit"]
+    for i in range(5):
+        print(options[i])
+    
+    while True:
+        choice = int(input("Which option would you like?"))
+        if choice == 1:
+            print("Creative selected")
+            break
+        elif choice == 2:
+            print("Survival Selected")
+            break
+        elif choice == 3:
+            print("Hardcore Selected")
+            break
+        elif choice == 4:
+            print("Adventure Selected")
+            break
+        elif choice == 5:
+            print("Exiting")
+            break
+        else:
+            print("invalid choice..")
+
+menu()
