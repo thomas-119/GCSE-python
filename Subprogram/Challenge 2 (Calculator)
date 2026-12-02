@@ -1,31 +1,39 @@
-
+PoT = 0
+answer = 0
 while True:
     def add():
+        global answer
         answer = num1 + num2
         return answer
 
 
     def division():
+        global answer
         answer = num1 / num2
         return answer
 
     def multiply():
+        global answer
         answer = num1 * num2
         return answer
 
     def sub():
+        global answer
         answer = num1 - num2
         return answer
  
     def power():
+        global answer
         answer = num1 ** num2
         return answer
     
     def MOD():
+        global answer
         answer = num1 % num2
         return answer
 
     def DIV():
+        global answer
         answer = num1 // num2
         return answer
 
@@ -35,6 +43,7 @@ while True:
             i = i + 1
 
     def menu():
+        print("--------------------")
         print("0 to exit")
         print("1 for timestables")
         print("2 for adding")
@@ -45,43 +54,58 @@ while True:
         print("7 for DIV")
         print("8 for exponent")
     menu()
-    select = input("Which option do you want to use? 0/1/2/3/4/5/6/7/8 ").upper()
+    try:
+        select = input("Which option do you want to use? 0/1/2/3/4/5/6/7/8 ").upper()
 
-    if select == "1":
-        num1 = float(input("Enter a number "))
+        if select == "1":
+            num1 = float(input("Enter a number "))
         
-    elif select == "0":
-        print("BYE!")
-        break
-    else:
-        num1 = float(input("Enter a number "))
-        num2 = float(input("Enter another number "))
+        elif select == "0":
+            print("BYE!")
+            break
+        else:
+            num1 = float(input("Enter a number "))
+            num2 = float(input("Enter another number "))
+    except ValueError:
+        print("ERROR: Unexpected Value")
         
 
         
     try:
         if select == "1":
-            print(timetable())
+            timetable()
         elif select == "2":
-            print(add())
+            add()
         elif select == "5":
-            print(division())
+            division()
         elif select == "4":
-            print(sub())
+            sub()
         elif select == "3":
-            print(multiply())
+            multiply()
         elif select == "8":
-            print(power())
+            power()
         elif select == "6":
-            print(MOD())
+            MOD()
         elif select == "7":
-            print(DIV())
+            DIV()
         elif select == "0":
             break
         else:
             print("ERROR: incorrect choice you plum, try again")
     except:
         print("ERROR: Calculator Crashed (number may be too large) ")
+    if answer > 1000000:
+        sf = input("Do you want the answer in standard form? Y/N ")
+        if sf == "Y":
+            while answer > 10:
+                answer = answer / 10
+                PoT = PoT + 1
+            print(round(answer, 2), "x10^"+ str(PoT))
+        else:
+            print(answer)
+    else:
+        print(answer)
+    
     contin = input("Do you want to continue Y/N? ").upper()
     if contin == "N":
         break
