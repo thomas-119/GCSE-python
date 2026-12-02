@@ -1,0 +1,31 @@
+def menu():
+    print("1) think big")
+    print("2) think bigger")
+    print("3) winning")
+    print("4) winner")
+    print("5) Exit")
+    global choice
+    while True:
+        choice = int(input("Choose an option 1/2/3/4/5 "))
+        if choice <= 5:
+            break
+        else:
+            print("invalid choice")
+    return choice
+
+values = {
+        1:"think big",
+        2:"think bigger",
+        3:"winning",
+        4:"winner",
+        5:"Exit"
+        
+}
+def chosen():
+    print(values[choice], "chosen")
+  
+
+menu()
+chosen()
+if choice == 5:
+    print("Bye!")
