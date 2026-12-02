@@ -1,0 +1,88 @@
+
+while True:
+    def add():
+        answer = num1 + num2
+        return answer
+
+
+    def division():
+        answer = num1 / num2
+        return answer
+
+    def multiply():
+        answer = num1 * num2
+        return answer
+
+    def sub():
+        answer = num1 - num2
+        return answer
+ 
+    def power():
+        answer = num1 ** num2
+        return answer
+    
+    def MOD():
+        answer = num1 % num2
+        return answer
+
+    def DIV():
+        answer = num1 // num2
+        return answer
+
+    def timetable():
+        for i in range(1,13):
+            print(int(num1) , "x", i, "=", int(num1)*i)
+            i = i + 1
+
+    def menu():
+        print("0 to exit")
+        print("1 for timestables")
+        print("2 for adding")
+        print("3 for multipling")
+        print("4 for subtraction")
+        print("5 for division")
+        print("6 for MOD")
+        print("7 for DIV")
+        print("8 for exponent")
+    menu()
+    select = input("Which option do you want to use? 0/1/2/3/4/5/6/7/8 ").upper()
+
+    if select == "1":
+        num1 = float(input("Enter a number "))
+        
+    elif select == "0":
+        print("BYE!")
+        break
+    else:
+        num1 = float(input("Enter a number "))
+        num2 = float(input("Enter another number "))
+        
+
+        
+    try:
+        if select == "1":
+            print(timetable())
+        elif select == "2":
+            print(add())
+        elif select == "5":
+            print(division())
+        elif select == "4":
+            print(sub())
+        elif select == "3":
+            print(multiply())
+        elif select == "8":
+            print(power())
+        elif select == "6":
+            print(MOD())
+        elif select == "7":
+            print(DIV())
+        elif select == "0":
+            break
+        else:
+            print("ERROR: incorrect choice you plum, try again")
+    except:
+        print("ERROR: Calculator Crashed (number may be too large) ")
+    contin = input("Do you want to continue Y/N? ").upper()
+    if contin == "N":
+        break
+print("ERROR: Calculator Ended")
