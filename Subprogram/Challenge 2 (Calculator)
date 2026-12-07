@@ -64,8 +64,12 @@ while True:
             print("BYE!")
             break
         else:
-            num1 = float(input("Enter a number "))
+            num1 = input("Enter a number or 'answer' for previous output ")
             num2 = float(input("Enter another number "))
+            if num1 == 'answer':
+                num1 = answer
+            else:
+                num1 = float(num1)
     except ValueError:
         print("ERROR: Unexpected Value")
         
@@ -95,7 +99,7 @@ while True:
     except:
         print("ERROR: Calculator Crashed (number may be too large) ")
     if answer > 1000000:
-        sf = input("Do you want the answer in standard form? Y/N ")
+        sf = input("Do you want the answer in standard form? Y/N ").upper()
         if sf == "Y":
             while answer > 10:
                 answer = answer / 10
